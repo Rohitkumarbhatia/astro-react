@@ -4,9 +4,17 @@ import api from "../api/axios";
 import axios from "axios";
 import bannerImage from "../assets/images/birth-chart.jpg";
 
+import BirthDetails from "../birthchart/Details";
+import Planets from "../birthchart/Planets";
+import Mahadasha from "../birthchart/Mahadasha";
+import Ashtakvarga from "../birthchart/Ashtakvarga";
+import Doshas from "../birthchart/Doshas";
+import Prediction from "../birthchart/Prediction";
+
 function FreeBirthChart() {
 
   const { user } = useSelector((state) => state.auth);
+  const [activeTab, setActiveTab] = useState("birth");
 
   const [formData, setFormData] = useState({
     name: "",
@@ -230,7 +238,7 @@ function FreeBirthChart() {
         </div>
 
         {/* ================= PDF DISPLAY ================= */}
-        <div className="pdf-file mt-5">
+        {/* <div className="pdf-file mt-5">
           {responseData?.pdf_url && (
             <iframe
               src={responseData.pdf_url}
@@ -243,7 +251,118 @@ function FreeBirthChart() {
               }}
             ></iframe>
           )}
+        </div> */}
+        {responseData && (
+    <div className="mt-5">
+
+    {/* Chart */}
+        <div className="text-center mb-4">
+          {/* <img
+            src={responseData.chart_png}
+            alt="Chart"
+            className="img-fluid"
+          /> */}
+          <div
+          dangerouslySetInnerHTML={{
+            __html: responseData.chart_svg
+          }}
+          className="img-fluid"
+        />
+          <h4 className="mt-3">Lagna Chart</h4>
         </div>
+        
+
+        {/* Tabs */}
+        <ul className="nav nav-tabs mb-4">
+          <li className="nav-item">
+            <button
+              className={`nav-link ${activeTab === "birth" ? "active" : ""}`}
+              onClick={() => setActiveTab("birth")}
+            >
+              Birth Details
+            </button>
+          </li>
+
+          <li className="nav-item">
+            <button
+              className={`nav-link ${activeTab === "planets" ? "active" : ""}`}
+              onClick={() => setActiveTab("planets")}
+            >
+              Planets
+            </button>
+          </li>
+
+          <li className="nav-item">
+            <button
+              className={`nav-link ${activeTab === "mahadasha" ? "active" : ""}`}
+              onClick={() => setActiveTab("mahadasha")}
+            >
+              Mahadasha
+            </button>
+          </li>
+
+          <li className="nav-item">
+            <button
+              className={`nav-link ${activeTab === "ashtakvarga" ? "active" : ""}`}
+              onClick={() => setActiveTab("ashtakvarga")}
+            >
+              Ashtakvarga
+            </button>
+          </li>
+
+          <li className="nav-item">
+            <button
+              className={`nav-link ${activeTab === "doshas" ? "active" : ""}`}
+              onClick={() => setActiveTab("doshas")}
+            >
+              Doshas
+            </button>
+          </li>
+
+          <li className="nav-item">
+            <button
+              className={`nav-link ${activeTab === "prediction" ? "active" : ""}`}
+              onClick={() => setActiveTab("prediction")}
+            >
+              Prediction
+            </button>
+          </li>
+        </ul>
+
+        {/* Render Child Component */}
+        <div className="card p-4 shadow-sm">
+
+          {activeTab === "birth" && (
+            <BirthDetails 
+              data={responseData} 
+              formData={formData} 
+            />
+          )}
+
+          {activeTab === "planets" && (
+            <Planets data={responseData} />
+          )}
+
+          {activeTab === "mahadasha" && (
+            <Mahadasha data={responseData} />
+          )}
+
+          {activeTab === "ashtakvarga" && (
+            <Ashtakvarga data={responseData} />
+          )}
+
+          {activeTab === "doshas" && (
+            <Doshas data={responseData} />
+          )}
+
+          {activeTab === "prediction" && (
+            <Prediction data={responseData} />
+          )}
+
+        </div>
+
+      </div>
+    )}
 
       </div>
     </div>
